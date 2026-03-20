@@ -1,0 +1,199 @@
+[
+  {
+    "scenario_id":"SC-001",
+    "scenario_name":"Sudden Amount Spike",
+    "expected":"FRAUD",
+    "dnn_score":0.0,
+    "ae_score":1.0,
+    "ml_score":0.15,
+    "risk_tier":"BLOCK",
+    "ml_tier":"SAFE",
+    "rule_tier":"BLOCK",
+    "fired_rules":[
+      "high_velocity",
+      "amount_spike"
+    ],
+    "is_blocked":true,
+    "latency_ms":273.01,
+    "explanation":[
+      "Very large amount: Rp 48,500,000",
+      "Very high frequency: 18x today",
+      "Medium-risk merchant: electronics",
+      "Rule flags: high_velocity, amount_spike -> BLOCK",
+      "Composite risk index: 0.396"
+    ]
+  },
+  {
+    "scenario_id":"SC-002",
+    "scenario_name":"Geo-Impossible Transaction",
+    "expected":"FRAUD",
+    "dnn_score":0.0,
+    "ae_score":1.0,
+    "ml_score":0.15,
+    "risk_tier":"HIGH",
+    "ml_tier":"SAFE",
+    "rule_tier":"HIGH",
+    "fired_rules":[
+      "risky_combo",
+      "foreign_new_dev"
+    ],
+    "is_blocked":true,
+    "latency_ms":180.01,
+    "explanation":[
+      "Large amount: Rp 7,200,000",
+      "Suspicious location: Singapore",
+      "High-risk device: web_browser",
+      "High-risk merchant: foreign_transfer",
+      "Rule flags: risky_combo, foreign_new_dev -> HIGH",
+      "Composite risk index: 1.000"
+    ]
+  },
+  {
+    "scenario_id":"SC-003",
+    "scenario_name":"Rapid Fire - Card Testing",
+    "expected":"FRAUD",
+    "dnn_score":0.0316,
+    "ae_score":0.0043,
+    "ml_score":0.0275,
+    "risk_tier":"BLOCK",
+    "ml_tier":"SAFE",
+    "rule_tier":"BLOCK",
+    "fired_rules":[
+      "high_velocity",
+      "foreign_new_dev"
+    ],
+    "is_blocked":true,
+    "latency_ms":188.9,
+    "explanation":[
+      "Night transaction (22:00)",
+      "Suspicious location: Unknown",
+      "Very high frequency: 15x today",
+      "High-risk device: web_browser",
+      "Medium-risk merchant: gaming",
+      "Rule flags: high_velocity, foreign_new_dev -> BLOCK",
+      "Composite risk index: 0.927"
+    ]
+  },
+  {
+    "scenario_id":"SC-004",
+    "scenario_name":"Midnight Crypto Transfer",
+    "expected":"FRAUD",
+    "dnn_score":0.0,
+    "ae_score":1.0,
+    "ml_score":0.15,
+    "risk_tier":"BLOCK",
+    "ml_tier":"SAFE",
+    "rule_tier":"BLOCK",
+    "fired_rules":[
+      "crypto_night",
+      "large_night",
+      "risky_combo",
+      "foreign_new_dev"
+    ],
+    "is_blocked":true,
+    "latency_ms":170.96,
+    "explanation":[
+      "Very large amount: Rp 22,000,000",
+      "Night transaction (03:00)",
+      "Suspicious location: Unknown",
+      "High-risk device: web_browser",
+      "High-risk merchant: crypto_exchange",
+      "Rule flags: crypto_night, large_night, risky_combo, foreign_new_dev -> BLOCK",
+      "Composite risk index: 1.000"
+    ]
+  },
+  {
+    "scenario_id":"SC-005",
+    "scenario_name":"Account Takeover (ATO)",
+    "expected":"FRAUD",
+    "dnn_score":0.0,
+    "ae_score":1.0,
+    "ml_score":0.15,
+    "risk_tier":"BLOCK",
+    "ml_tier":"SAFE",
+    "rule_tier":"BLOCK",
+    "fired_rules":[
+      "high_velocity",
+      "crypto_night",
+      "large_night",
+      "risky_combo",
+      "foreign_new_dev"
+    ],
+    "is_blocked":true,
+    "latency_ms":172.99,
+    "explanation":[
+      "Large amount: Rp 9,750,000",
+      "Night transaction (01:00)",
+      "Suspicious location: Malaysia",
+      "Very high frequency: 12x today",
+      "High-risk device: atm",
+      "High-risk merchant: foreign_transfer",
+      "Rule flags: high_velocity, crypto_night, large_night, risky_combo, foreign_new_dev -> BLOCK",
+      "Composite risk index: 1.000"
+    ]
+  },
+  {
+    "scenario_id":"SC-006",
+    "scenario_name":"Micro Transaction Probing",
+    "expected":"SUSPICIOUS",
+    "dnn_score":0.0288,
+    "ae_score":0.0022,
+    "ml_score":0.0248,
+    "risk_tier":"BLOCK",
+    "ml_tier":"SAFE",
+    "rule_tier":"BLOCK",
+    "fired_rules":[
+      "high_velocity",
+      "foreign_new_dev"
+    ],
+    "is_blocked":true,
+    "latency_ms":176.62,
+    "explanation":[
+      "Night transaction (04:00)",
+      "Suspicious location: Unknown",
+      "Very high frequency: 28x today",
+      "High-risk device: web_browser",
+      "Medium-risk merchant: gaming",
+      "Rule flags: high_velocity, foreign_new_dev -> BLOCK",
+      "Composite risk index: 1.000"
+    ]
+  },
+  {
+    "scenario_id":"SC-007",
+    "scenario_name":"Normal Transaction (Control)",
+    "expected":"NORMAL",
+    "dnn_score":0.0,
+    "ae_score":1.0,
+    "ml_score":0.15,
+    "risk_tier":"SAFE",
+    "ml_tier":"SAFE",
+    "rule_tier":"",
+    "fired_rules":[
+
+    ],
+    "is_blocked":false,
+    "latency_ms":174.17,
+    "explanation":[
+      "Composite risk index: 0.171"
+    ]
+  },
+  {
+    "scenario_id":"SC-008",
+    "scenario_name":"Normal Weekend Shopping (Control)",
+    "expected":"NORMAL",
+    "dnn_score":0.0,
+    "ae_score":1.0,
+    "ml_score":0.15,
+    "risk_tier":"SAFE",
+    "ml_tier":"SAFE",
+    "rule_tier":"",
+    "fired_rules":[
+
+    ],
+    "is_blocked":false,
+    "latency_ms":180.49,
+    "explanation":[
+      "Composite risk index: 0.204"
+    ]
+  }
+]
